@@ -1,0 +1,15 @@
+version: '3.3'
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:s6
+    container_name: filebrowser
+    environment:
+      - PUID=1026
+      - PGID=100
+      - TZ=Etc/UTC
+    volumes:
+      - /volume1/docker/filebrowser/config:/config
+      - /volume1/shared:/srv
+    ports:
+      - "8080:80"
+    restart: unless-stopped
